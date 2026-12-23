@@ -1,4 +1,8 @@
 <?php
+/* Name :   Priscilla Andoh
+Student ID: 22443924
+QUESTION 2: Inheritance (Campus Shop Products) */
+declare(strict_types = 1);
 
 class Product
 {

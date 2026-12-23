@@ -6,7 +6,6 @@ declare(strict_types = 1);
 
 require_once 'Product.php';
 
-
 class ElectronicItem extends Product
 {
     protected int $warrantyMonths;

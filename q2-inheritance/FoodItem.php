@@ -51,4 +51,5 @@ class FoodItem extends Product
         return parent::getSummary()
             . " - Expiry Date: " . $this->expiryDate;
     }
+
 }
