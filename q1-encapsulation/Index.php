@@ -83,4 +83,15 @@ try {
     echo "Empty name rejected: " . $e->getMessage() . "\n";
 }
 
+try {
+    echo $student->scores;
+} catch (Error $e) {
+    echo "\nScores cannot be accessed from outside the class.\n";
+}
 
+
+try {
+    $student->studentId = "87654321";
+} catch (Error $e) {
+    echo "\nStudent ID cannot be changed because it is readonly.\n";
+}
