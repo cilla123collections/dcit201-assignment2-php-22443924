@@ -113,7 +113,7 @@ Grandparent Class: Product
 Is SmartPhone a subclass of Product? bool(true)
 
 
-ANSWERS TO README QUESTIONS IN Q1-ENCAPSULATION
+ANSWERS TO README QUESTIONS IN Q1-INHERITANCE
 Why SmartPhone can use $this->name but cannot use $this->sku
 SmartPhone can use $this->name because the name property is declared protected in the Product class. Protected properties can be accessed by
 the parent class and its subclasses. However, SmartPhone cannot directly use $this->sku because the SKU property is declared private. Private
@@ -132,6 +132,58 @@ Stack trace:
 
 Why does this happen 
 This is because the parent class declared getSku() as final. PHP does not allow a child class to replace a final method.
+
+
+
+
+QUESTION 3: POLYMORPHISM(CHECKOUT PAYMENT METHOD)
+This project demonstrates polymorphism in PHP, using an online checkout payment system. All payment classes implement a common interface
+called PaymentMethod.
+
+HOW TO RUN THE CODE: Use the command line php index.php
+
+A COPY OF THE OUTPUT
+===== CHECKOUT PAYMENT METHODS =====
+
+Payment Method: Mobile Money (MTN)
+Amount: GHS 200.00
+Fee: GHS 2.00
+Total: GHS 202.00
+-----------------------------
+Payment Method: Card ending in 3456
+Amount: GHS 200.00
+Fee: GHS 5.00
+Total: GHS 205.00
+-----------------------------
+Payment Method: Cash Payment
+Amount: GHS 200.00
+Fee: GHS 0.00
+Total: GHS 200.00
+-----------------------------
+Payment Method: Bank Transfer (GCB Bank)
+Amount: GHS 200.00
+Fee: GHS 3.50
+Total: GHS 203.50
+-----------------------------
+TOTAL FEES: GHS 10.50
+
+===== INVALID MOBILE MONEY TEST =====
+Error: Phone number must be exactly 10 digits and start with 0.
+
+
+ANSWERS TO README QUESTIONS IN Q3-POLYMORPHISM
+The checkout() function accepts a paymentMethod object and a payment amount.
+In this project checkout() calls getFee() on different paynent objects. Each object executes its own implementation of getFee().
+
+Supporting a New Payment Method: To introduce a new payment type, such as a gift voucher, I would create a GiftVoucher class that implements
+Paymentmethod. I would then add a GiftVoucher object to the payments array in Index.php. I would not need to modify the checkout() function
+because it already accepts object that implements PaymentMethod.
+
+
+
+
+
+
 
 
 
