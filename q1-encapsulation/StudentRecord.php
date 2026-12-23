@@ -84,7 +84,7 @@ class StudentRecord
             2
         );
     }
-    
+
     public function getGrade(string $courseCode): string
     {
         if (!array_key_exists($courseCode, $this->scores)) {
