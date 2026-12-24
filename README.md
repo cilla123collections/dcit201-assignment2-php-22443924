@@ -256,7 +256,7 @@ which is used to generate the report timestamp.
 
 
 
-AI-use statement: Iused Claude( an anthropic assistant by Anthropic) to help explain OOP concepts and error messages. 
+AI-use statement: I used Claude( an anthropic assistant by Anthropic) to help explain OOP concepts and error messages. 
 
 
 
