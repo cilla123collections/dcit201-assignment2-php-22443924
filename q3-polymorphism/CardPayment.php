@@ -1,7 +1,7 @@
 <?php
 /* Name :   Priscilla Andoh
 Student ID: 22443924
-QUESTION 1: Encapsulation(Student Academic Record */
+QUESTION 3: Polymorphism (Checkout Payment Methods) */
 
 declare(strict_types=1);
 
@@ -14,7 +14,6 @@ class CardPayment implements PaymentMethod
     {
         $this->cardNumber = $cardNumber;
     }
-
     public function getName(): string
     {
         return "Card ending in " . substr($this->cardNumber, -4);
