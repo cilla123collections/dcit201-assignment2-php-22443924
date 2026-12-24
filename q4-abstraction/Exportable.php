@@ -1,7 +1,7 @@
 <?php
 /* Name :   Priscilla Andoh
 Student ID: 22443924
-QUESTION 1: Encapsulation(Student Academic Record */
+QUESTION 4: Abstraction (Report Exporters) */
 
 declare(strict_types=1);
 
