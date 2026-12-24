@@ -114,6 +114,7 @@ Is SmartPhone a subclass of Product? bool(true)
 
 
 ANSWERS TO README QUESTIONS IN Q2-INHERITANCE
+
 Why SmartPhone can use $this->name but cannot use $this->sku
 SmartPhone can use $this->name because the name property is declared protected in the Product class. Protected properties can be accessed by
 the parent class and its subclasses. However, SmartPhone cannot directly use $this->sku because the SKU property is declared private. Private
@@ -178,6 +179,85 @@ In this project checkout() calls getFee() on different paynent objects. Each obj
 Supporting a New Payment Method: To introduce a new payment type, such as a gift voucher, I would create a GiftVoucher class that implements
 Paymentmethod. I would then add a GiftVoucher object to the payments array in Index.php. I would not need to modify the checkout() function
 because it already accepts object that implements PaymentMethod.
+
+
+
+
+
+QUESTION 4: ABSTRACTION (REPORT EXPORTERS)
+This project demonstrates abstraction in PHP using a student laboratory score reporting systems.
+
+HOW TO RUN THE CODE: Use command line php index.php
+
+A COPY OF THE OUTPUT
+========== CSV REPORT ==========
+
+StudentID,Name,Course,Score
+10001234,"Ama Mensah","DCIT 201",85
+10005678,"Kojo Asante","DCIT 203",72
+10009876,"Abena Owusu","DCIT 211",91
+Total Records: 3
+Generated on 2026-12-24
+========== MARKDOWN REPORT ==========
+
+# Student Laboratory Scores
+
+| StudentID | Name | Course | Score |
+| --- | --- | --- | --- |
+| 10001234 | Ama Mensah | DCIT 201 | 85 |
+| 10005678 | Kojo Asante | DCIT 203 | 72 |
+| 10009876 | Abena Owusu | DCIT 211 | 91 |
+
+*Total Records:* 3
+
+Generated on 2026-12-24
+
+========== SAVING REPORTS ==========
+
+CSV saved successfully: C:\Users\andoh\OneDrive\Desktop\dcit201-assignment2-php-22443924\q4-abstraction/output/student_scores.csv
+Markdown saved successfully: C:\Users\andoh\OneDrive\Desktop\dcit201-assignment2-php-22443924\q4-abstraction/output/student_scores.md
+
+Testing the error why ReportExporter cannot be instantiated
+Code : try {
+
+    $test = new ReportExporter(
+        'Test Report',
+        date('Y-m-d')
+    );
+
+} catch (Error $e) {
+
+    echo "Error caught: " . $e->getMessage() . "\n";
+}
+
+Error generated :Error caught: Cannot instantiate abstract class ReportExporter
+
+This shows that ReportExporter is declared abstract. Abstract classes camnnot be instantiated directly. They are designed to be extended by
+child classes.
+
+ANSWERS TO THE README QUESTIONS IN Q4
+Why export() is final and formatHeader() and formatRow() are abstract.
+the export() method is declared final to prevent child classes from overriding the common exporting process. However, formatHeader() and
+formatRow() are abstract because each classs must provide it's own formatting implementation. This allows Csv AND Markdown to format their
+reports differently while following the same exporting process.
+
+Compare the roles between Interface, Abstract class and Trait.
+Interface defines methods that implementing classes must provide.
+In this project, Exportable defines the export()
+and getFileExtension() methods.
+
+An abstract class provides a common foundation for related classes.
+ReportExporter implements the Exportable interface
+and provides shared properties and methods.
+
+A trait provides reusable methods that can be included in different classes.
+Timestampable provides the stamp() method,
+which is used to generate the report timestamp.
+
+
+
+AI-use statement: Iused Claude( an anthropic assistant by Anthropic) to help explain OOP concepts and error messages. 
+
 
 
 
