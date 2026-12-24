@@ -230,7 +230,7 @@ Code : try {
     echo "Error caught: " . $e->getMessage() . "\n";
 }
 
-Error generated :Error caught: Cannot instantiate abstract class ReportExporter
+Error caught: Cannot instantiate abstract class ReportExporter
 
 This shows that ReportExporter is declared abstract. Abstract classes camnnot be instantiated directly. They are designed to be extended by
 child classes.
