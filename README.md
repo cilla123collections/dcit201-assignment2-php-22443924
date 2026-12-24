@@ -9,7 +9,7 @@ The class stores student information and course scores while protecting sensitiv
 HOW TO RUN: Use the command line php index.php
 
 A COPY OF THE OUTPUT
-STUDENT ACADEMIC RECORD
+STUDENT ACADEMIC RECORDs
 ========================
 
 STUDENT INFORMATION
@@ -113,7 +113,7 @@ Grandparent Class: Product
 Is SmartPhone a subclass of Product? bool(true)
 
 
-ANSWERS TO README QUESTIONS IN Q1-INHERITANCE
+ANSWERS TO README QUESTIONS IN Q2-INHERITANCE
 Why SmartPhone can use $this->name but cannot use $this->sku
 SmartPhone can use $this->name because the name property is declared protected in the Product class. Protected properties can be accessed by
 the parent class and its subclasses. However, SmartPhone cannot directly use $this->sku because the SKU property is declared private. Private
